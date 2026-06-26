@@ -176,7 +176,7 @@ const CardCTA = memo(function CardCTA({ tier, highlighted }: TierStaticProps) {
     <Link
       href="#"
       aria-label={`${tierCfg.cta} for ${tierCfg.name} plan`}
-      className={`mt-8 flex w-full items-center justify-center rounded border py-3.5 text-xs font-black uppercase tracking-widest transition-all duration-200 ${
+      className={`mt-8 flex w-full items-center justify-center rounded border py-3.5 text-xs font-black uppercase tracking-widest btn-sweep ${
         hl
           ? "bg-[#8c815c] border-[#8c815c] text-[#f4efe6] hover:bg-transparent hover:text-[#8c815c]"
           : "bg-[#0f0f0f] border-[#222222] text-[#f4efe6] hover:border-[#8c815c] hover:text-[#8c815c]"
@@ -241,7 +241,7 @@ const PricingCard = memo(
     return (
       <article
         aria-label={`${tierCfg.name} plan`}
-        className={`relative flex flex-col rounded border transition-all duration-300 ${
+        className={`relative flex flex-col rounded border glow-card ${
           hl
             ? "border-[#8c815c] bg-[#151515]"
             : "border-[#222222] bg-[#0f0f0f]"
@@ -434,17 +434,25 @@ export default function PricingSection() {
 
         {/* ── Cards grid ── */}
         <div
-          className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-start reveal-item stagger-2"
+          className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-start"
           aria-label="Pricing plans"
         >
-          {ALL_TIERS.map((tier) => (
-            <PricingCard
-              key={tier}
-              tier={tier}
-              currency={currency}
-              billingCycle={billingCycle}
-            />
-          ))}
+          {ALL_TIERS.map((tier, idx) => {
+            const directions = ["reveal-left", "reveal-up", "reveal-right"];
+            const direction = directions[idx % 3];
+            const staggers = ["stagger-1", "stagger-2", "stagger-3"];
+            const stagger = staggers[idx % 3];
+
+            return (
+              <div key={tier} className={`reveal-item ${direction} ${stagger}`}>
+                <PricingCard
+                  tier={tier}
+                  currency={currency}
+                  billingCycle={billingCycle}
+                />
+              </div>
+            );
+          })}
         </div>
 
         {/* ── Trust row ── */}

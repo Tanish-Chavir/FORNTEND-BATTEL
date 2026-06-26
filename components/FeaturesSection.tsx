@@ -300,9 +300,8 @@ function BentoCard({ feature, isActive, onSelect }: CardProps) {
   return (
     <div
       className={`
-        relative flex h-full flex-col gap-4 rounded border p-6 cursor-pointer select-none
-        [transition:transform_200ms_ease-out,box-shadow_200ms_ease-out,border-color_350ms_ease-in-out,background-color_350ms_ease-in-out]
-        hover:scale-[1.015] hover:border-[#8c815c]/35
+        relative flex h-full flex-col gap-4 rounded border p-6 cursor-pointer select-none glow-card
+        hover:scale-[1.015]
         ${isActive
           ? `ring-1 ${accent.ring} ${accent.bg} border-transparent`
           : "border-[#222222] bg-[#0f0f0f]"
@@ -571,23 +570,41 @@ export default function FeaturesSection() {
           /* ── Desktop: Bento Grid + Spotlight ── */
           <div className="mt-16">
             <div
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-4 reveal-item stagger-1"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-4"
               role="list"
               aria-label="Platform features — click to select"
             >
-              {BENTO_FEATURES.map((feature) => (
-                <div
-                  key={feature.id}
-                  role="listitem"
-                  className={feature.gridClass}
-                >
-                  <BentoCard
-                    feature={feature}
-                    isActive={activeIndex === feature.id}
-                    onSelect={() => handleBentoSelect(feature.id)}
-                  />
-                </div>
-              ))}
+              {BENTO_FEATURES.map((feature) => {
+                const directionClass =
+                  feature.id === 0 || feature.id === 3
+                    ? "reveal-left"
+                    : feature.id === 1 || feature.id === 4
+                    ? "reveal-up"
+                    : "reveal-right";
+                
+                const staggerClass =
+                  feature.id === 0
+                    ? "stagger-1"
+                    : feature.id === 1 || feature.id === 3
+                    ? "stagger-2"
+                    : feature.id === 2 || feature.id === 4
+                    ? "stagger-3"
+                    : "stagger-4";
+
+                return (
+                  <div
+                    key={feature.id}
+                    role="listitem"
+                    className={`${feature.gridClass} reveal-item ${directionClass} ${staggerClass}`}
+                  >
+                    <BentoCard
+                      feature={feature}
+                      isActive={activeIndex === feature.id}
+                      onSelect={() => handleBentoSelect(feature.id)}
+                    />
+                  </div>
+                );
+              })}
             </div>
 
             <div className="reveal-item stagger-2">

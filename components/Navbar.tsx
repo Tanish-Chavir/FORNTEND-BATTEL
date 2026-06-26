@@ -54,7 +54,7 @@ export default function Navbar() {
             <li key={link.label}>
               <Link
                 href={link.href}
-                className="text-xs uppercase tracking-widest font-bold text-[#9a9488] transition-colors duration-200 hover:text-[#f4efe6] focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-[#8c815c]"
+                className="text-xs uppercase tracking-widest font-bold text-[#9a9488] transition-colors duration-200 hover:text-[#f4efe6] focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-[#8c815c] link-underline-sweep"
               >
                 {link.label}
               </Link>
@@ -66,14 +66,14 @@ export default function Navbar() {
         <div className="hidden items-center gap-6 md:flex">
           <Link
             href="#"
-            className="text-xs uppercase tracking-widest font-bold text-[#9a9488] transition-colors duration-200 hover:text-[#f4efe6] focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-[#8c815c]"
+            className="text-xs uppercase tracking-widest font-bold text-[#9a9488] transition-colors duration-200 hover:text-[#f4efe6] focus:outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-[#8c815c] link-underline-sweep"
             aria-label="Sign in to your Launchpad account"
           >
             Sign in
           </Link>
           <Link
             href="#pricing"
-            className="rounded border border-[#8c815c] bg-[#8c815c] px-4 py-2 text-xs uppercase tracking-widest font-bold text-[#f4efe6] transition-all duration-200 hover:bg-transparent hover:text-[#8c815c] focus:outline-none focus:ring-2 focus:ring-[#8c815c] focus:ring-offset-2 focus:ring-offset-[#070707]"
+            className="rounded border border-[#8c815c] bg-[#8c815c] px-4 py-2 text-xs uppercase tracking-widest font-bold text-[#f4efe6] transition-all duration-200 hover:bg-transparent hover:text-[#8c815c] focus:outline-none focus:ring-2 focus:ring-[#8c815c] focus:ring-offset-2 focus:ring-offset-[#070707] btn-sweep"
             aria-label="Get started with Launchpad — view pricing plans"
           >
             Get started
@@ -84,7 +84,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <Link
             href="#pricing"
-            className="rounded border border-[#8c815c] bg-[#8c815c] px-4 py-2 text-xs uppercase tracking-widest font-bold text-[#f4efe6] transition-all duration-200 hover:bg-transparent hover:text-[#8c815c] focus:outline-none focus:ring-2 focus:ring-[#8c815c] focus:ring-offset-2"
+            className="rounded border border-[#8c815c] bg-[#8c815c] px-4 py-2 text-xs uppercase tracking-widest font-bold text-[#f4efe6] transition-all duration-200 hover:bg-transparent hover:text-[#8c815c] focus:outline-none focus:ring-2 focus:ring-[#8c815c] focus:ring-offset-2 btn-sweep"
             aria-label="Get started — view pricing plans"
           >
             Get started

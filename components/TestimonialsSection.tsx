@@ -113,7 +113,7 @@ function CounterItem({ value, label }: { value: string; label: string }) {
   return (
     <div
       ref={containerRef}
-      className="rounded border border-[#222222] bg-[#0f0f0f] p-6 text-center transition-colors duration-200 hover:border-[#8c815c]/35"
+      className="rounded border border-[#222222] bg-[#0f0f0f] p-6 text-center glow-card"
     >
       <dt className="text-[9px] font-black uppercase tracking-[0.2em] text-[#9a9488]/40">
         {label}
@@ -156,25 +156,38 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Stats bar with count-ups */}
-        <dl className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4 reveal-item stagger-1">
-          {STATS.map((stat) => (
-            <div key={stat.label}>
-              <CounterItem value={stat.value} label={stat.label} />
-            </div>
-          ))}
+        <dl className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {STATS.map((stat, idx) => {
+            const directions = ["reveal-left", "reveal-up", "reveal-up", "reveal-right"];
+            const direction = directions[idx % 4];
+            const staggers = ["stagger-1", "stagger-2", "stagger-3", "stagger-4"];
+            const stagger = staggers[idx % 4];
+
+            return (
+              <div key={stat.label} className={`reveal-item ${direction} ${stagger}`}>
+                <CounterItem value={stat.value} label={stat.label} />
+              </div>
+            );
+          })}
         </dl>
 
         {/* Testimonial grid */}
         <ul
-          className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 reveal-item stagger-2"
+          className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           role="list"
           aria-label="Customer testimonials"
         >
-          {TESTIMONIALS.map((t) => (
-            <li
-              key={t.id}
-              className="flex flex-col justify-between rounded border border-[#222222] bg-[#0f0f0f] p-6 transition-colors duration-200 hover:border-[#8c815c]/25"
-            >
+          {TESTIMONIALS.map((t, idx) => {
+            const directions = ["reveal-left", "reveal-up", "reveal-right"];
+            const direction = directions[idx % 3];
+            const staggers = ["stagger-1", "stagger-2", "stagger-3", "stagger-4"];
+            const stagger = staggers[idx % 4];
+
+            return (
+              <li
+                key={t.id}
+                className={`flex flex-col justify-between rounded border border-[#222222] bg-[#0f0f0f] p-6 glow-card reveal-item ${direction} ${stagger}`}
+              >
               {/* Stars */}
               <StarRating rating={t.rating} />
 
@@ -194,7 +207,8 @@ export default function TestimonialsSection() {
                 </div>
               </div>
             </li>
-          ))}
+          );
+        })}
         </ul>
       </div>
     </section>

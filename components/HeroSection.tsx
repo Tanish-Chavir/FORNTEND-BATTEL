@@ -84,23 +84,35 @@ export default function HeroSection() {
           {/* ── Primary Headline ── */}
           <h1
             id="hero-heading"
-            className="text-4xl font-black leading-[1.05] tracking-tighter text-[#f4efe6] uppercase sm:text-6xl lg:text-[4.25rem] reveal-item stagger-1"
+            className="text-4xl font-black leading-[1.05] tracking-tighter text-[#f4efe6] uppercase sm:text-6xl lg:text-[4.25rem] reveal-item"
           >
-            Automate the busywork.{" "}
-            <span
-              className="text-transparent"
-              style={{
-                WebkitTextStroke: "1px #f4efe6",
-              }}
-              aria-label="Ship what matters."
-            >
-              Ship what matters.
+            <span className="word-reveal-container">
+              <span className="word-reveal-item stagger-1">Automate</span>
+            </span>{" "}
+            <span className="word-reveal-container">
+              <span className="word-reveal-item stagger-2">the</span>
+            </span>{" "}
+            <span className="word-reveal-container">
+              <span className="word-reveal-item stagger-3">busywork.</span>
+            </span>{"  "}
+            <span className="word-reveal-container">
+              <span
+                className="word-reveal-item text-transparent"
+                style={{
+                  WebkitTextStroke: "1px #f4efe6",
+                }}
+                aria-label="Ship what matters."
+              >
+                <span className="stagger-4">Ship</span>{" "}
+                <span className="stagger-5">what</span>{" "}
+                <span className="stagger-6">matters.</span>
+              </span>
             </span>
           </h1>
 
           {/* ── Subheading ── */}
           <p
-            className="mx-auto mt-8 max-w-2xl text-sm leading-relaxed tracking-wider text-[#9a9488] uppercase reveal-item stagger-2"
+            className="mx-auto mt-8 max-w-2xl text-sm leading-relaxed tracking-wider text-[#9a9488] uppercase reveal-item stagger-4"
             aria-describedby="hero-heading"
           >
             Launchpad uses AI to eliminate repetitive workflows, surface real-time insights,
@@ -109,7 +121,7 @@ export default function HeroSection() {
 
           {/* ── CTA Buttons ── */}
           <div
-            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row reveal-item stagger-3"
+            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row reveal-item stagger-5"
             role="group"
             aria-label="Primary calls to action"
           >
@@ -118,7 +130,7 @@ export default function HeroSection() {
               href="#pricing"
               id="cta-free-trial"
               aria-label="Start your free 14-day trial — no credit card required"
-              className="group relative inline-flex w-full items-center justify-center overflow-hidden rounded border border-[#8c815c] bg-[#8c815c] px-8 py-3.5 text-xs font-black uppercase tracking-widest text-[#f4efe6] transition-all duration-200 hover:bg-transparent hover:text-[#8c815c] sm:w-auto"
+              className="group relative inline-flex w-full items-center justify-center overflow-hidden rounded border border-[#8c815c] bg-[#8c815c] px-8 py-3.5 text-xs font-black uppercase tracking-widest text-[#f4efe6] transition-all duration-200 hover:bg-transparent hover:text-[#8c815c] sm:w-auto btn-sweep"
             >
               Start Free Trial
             </Link>
@@ -128,7 +140,7 @@ export default function HeroSection() {
               href="#pricing"
               id="cta-view-pricing"
               aria-label="View pricing plans"
-              className="inline-flex w-full items-center justify-center gap-2 rounded border border-[#222222] bg-[#0f0f0f] px-8 py-3.5 text-xs font-black uppercase tracking-widest text-[#f4efe6] transition-all duration-200 hover:border-[#8c815c] hover:text-[#8c815c] sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 rounded border border-[#222222] bg-[#0f0f0f] px-8 py-3.5 text-xs font-black uppercase tracking-widest text-[#f4efe6] transition-all duration-200 hover:border-[#8c815c] hover:text-[#8c815c] sm:w-auto btn-sweep"
             >
               View Pricing
               <svg
@@ -150,7 +162,7 @@ export default function HeroSection() {
           </div>
 
           {/* ── Trust micro-copy ── */}
-          <p className="mt-6 text-[10px] uppercase tracking-widest text-[#8c815c] font-black reveal-item stagger-4" aria-label="No commitment required">
+          <p className="mt-6 text-[10px] uppercase tracking-widest text-[#8c815c] font-black reveal-item stagger-6" aria-label="No commitment required">
             ✓&nbsp;14-day trial&nbsp;&nbsp;·&nbsp;&nbsp;✓&nbsp;No credit card&nbsp;&nbsp;·&nbsp;&nbsp;✓&nbsp;Cancel anytime
           </p>
         </div>
@@ -213,7 +225,7 @@ export default function HeroSection() {
                   {DASHBOARD_STATS.map((stat) => (
                     <div
                       key={stat.label}
-                      className="rounded border border-[#222222] bg-[#0f0f0f] p-3 transition-colors duration-200 hover:border-[#8c815c]/30"
+                      className="rounded border border-[#222222] bg-[#0f0f0f] p-3 glow-card"
                     >
                       <div className="flex items-center justify-between">
                         <p className="text-[9px] font-black uppercase tracking-widest text-[#9a9488]/50">
@@ -228,7 +240,7 @@ export default function HeroSection() {
                 </div>
 
                 {/* Workflow builder row */}
-                <div className="rounded border border-[#222222] bg-[#0f0f0f] p-4">
+                <div className="rounded border border-[#222222] bg-[#0f0f0f] p-4 glow-card">
                   <div className="mb-3 flex items-center justify-between">
                     <p className="text-[10px] uppercase tracking-widest font-black text-[#f4efe6]/70">Active Workflow — Lead Qualification AI</p>
                     <span className="rounded border border-[#8c815c]/30 bg-[#8c815c]/5 px-2 py-0.5 text-[8px] font-black uppercase tracking-widest text-[#8c815c]">
@@ -255,7 +267,7 @@ export default function HeroSection() {
                 </div>
 
                 {/* Chart row */}
-                <div className="rounded border border-[#222222] bg-[#0f0f0f] p-4">
+                <div className="rounded border border-[#222222] bg-[#0f0f0f] p-4 glow-card">
                   <div className="mb-3 flex items-center justify-between">
                     <p className="text-[10px] uppercase tracking-widest font-black text-[#f4efe6]/70">Automation runs — last 30 days</p>
                     <span className="text-[9px] uppercase tracking-widest font-black text-[#8c815c] hover:underline cursor-pointer">Report →</span>
@@ -281,7 +293,7 @@ export default function HeroSection() {
 
           {/* Floating notification — bottom left */}
           <div
-            className="absolute -bottom-5 left-6 hidden items-center gap-3 rounded border border-[#222222] bg-[#0f0f0f] px-4 py-2.5 shadow-xl sm:flex"
+            className="absolute -bottom-5 left-6 hidden items-center gap-3 rounded border border-[#222222] bg-[#0f0f0f] px-4 py-2.5 shadow-xl sm:flex reveal-item reveal-left stagger-7"
             aria-hidden="true"
           >
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-[#8c815c]/10 text-xs border border-[#8c815c]/20">
@@ -295,7 +307,7 @@ export default function HeroSection() {
 
           {/* Floating notification — top right */}
           <div
-            className="absolute -top-5 right-6 hidden items-center gap-2.5 rounded border border-[#222222] bg-[#0f0f0f] px-4 py-2.5 shadow-xl sm:flex"
+            className="absolute -top-5 right-6 hidden items-center gap-2.5 rounded border border-[#222222] bg-[#0f0f0f] px-4 py-2.5 shadow-xl sm:flex reveal-item reveal-right stagger-8"
             aria-hidden="true"
           >
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded bg-[#8c815c]/10 text-xs border border-[#8c815c]/20">
